@@ -690,10 +690,10 @@
                         <div class="code-block copyable" data-copy="POSTGRES_USER=postgres
 POSTGRES_PASSWORD=12345678
 POSTGRES_DB=postgres
-PGDATA=/var/lib/postgresql/data">POSTGRES_USER=postgres
+PGDATA=/var/lib/postgresql/data/pgdata">POSTGRES_USER=postgres
 POSTGRES_PASSWORD=12345678
 POSTGRES_DB=postgres
-PGDATA=/var/lib/postgresql/data</div>
+PGDATA=/var/lib/postgresql/data/pgdata</div>
                     </div>
 
                     <div class="config-extra">
@@ -738,7 +738,7 @@ PGDATA=/var/lib/postgresql/data</div>
                                 style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                                 <span class="label"
                                     style="color: var(--text-muted); font-size: 0.95rem; font-weight: 600;">高级配置 -> 环境变量
-                                    (15个)</span>
+                                    (17个)</span>
                                 <button id="copy-env-btn" class="primary-btn"
                                     style="padding: 4px 12px; font-size: 0.8rem; height: auto; min-height: 0;">一键复制</button>
                             </div>
@@ -830,6 +830,20 @@ PGDATA=/var/lib/postgresql/data</div>
                                             spellcheck="false"
                                             style="border-bottom: 1px dashed rgba(255,255,255,0.3); outline: none; cursor: text; padding: 0 4px; margin-left: -4px; min-width: 20px; display: inline-block;">12345678</span></span>
                                     <span class="env-comment"># 后台登录密码 (自定义)</span>
+                                </div>
+                                <div class="env-row">
+                                    <span class="env-code"><span class="env-key">JWT_SECRET=</span><span
+                                            class="env-value" id="edit-jwt-secret" contenteditable="true"
+                                            spellcheck="false"
+                                            style="border-bottom: 1px dashed rgba(255,255,255,0.3); outline: none; cursor: text; padding: 0 4px; margin-left: -4px; min-width: 20px; display: inline-block;">a8f5f167f44f4964e6c998dee827110c85b1a64298e83348123214a1b0288871</span></span>
+                                    <span class="env-comment"># JWT 密钥</span>
+                                </div>
+                                <div class="env-row">
+                                    <span class="env-code"><span class="env-key">TOTP_ENCRYPTION_KEY=</span><span
+                                            class="env-value" id="edit-totp-key" contenteditable="true"
+                                            spellcheck="false"
+                                            style="border-bottom: 1px dashed rgba(255,255,255,0.3); outline: none; cursor: text; padding: 0 4px; margin-left: -4px; min-width: 20px; display: inline-block;">3d9a8c7b6e5f4d3a2b1c0e9f8a7d6c5b4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b</span></span>
+                                    <span class="env-comment"># TOTP 密钥</span>
                                 </div>
                             </div>
 
@@ -1080,6 +1094,8 @@ PGDATA=/var/lib/postgresql/data/pgdata</div>
                     if (this.id === 'edit-redis-host') this.textContent = '<粘贴Redis内网地址>';
                     if (this.id === 'edit-admin-email') this.textContent = 'admin@sczl.pro';
                     if (this.id === 'edit-admin-password') this.textContent = '12345678';
+                    if (this.id === 'edit-jwt-secret') this.textContent = 'a8f5f167f44f4964e6c998dee827110c85b1a64298e83348123214a1b0288871';
+                    if (this.id === 'edit-totp-key') this.textContent = '3d9a8c7b6e5f4d3a2b1c0e9f8a7d6c5b4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b';
                 }
             });
         });
